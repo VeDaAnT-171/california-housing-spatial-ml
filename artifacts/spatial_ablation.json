@@ -1,0 +1,104 @@
+{
+  "ablation_results": [
+    {
+      "model_family": "Ridge",
+      "tier": "No Location",
+      "test_rmse": 80.36911218831807,
+      "test_mae": 58.08466088767295,
+      "test_r2": 0.5105482345377939,
+      "uncensored_rmse": 71.30177927688341,
+      "uncensored_r2": 0.47187854492107517,
+      "morans_i": 0.39013900235074966,
+      "random_cv_rmse": 78.79008367098352,
+      "random_cv_r2": 0.5334164921439692,
+      "spatial_cv_rmse": 79.99312923760638,
+      "spatial_cv_r2": 0.468195347019588
+    },
+    {
+      "model_family": "Ridge",
+      "tier": "Raw Lat/Lon",
+      "test_rmse": 74.65049754540708,
+      "test_mae": 53.557511775168265,
+      "test_r2": 0.5777234439297746,
+      "uncensored_rmse": 66.62268924349168,
+      "uncensored_r2": 0.5389188214818006,
+      "morans_i": 0.405475208098842,
+      "random_cv_rmse": 72.84810362940233,
+      "random_cv_r2": 0.6011307237709818,
+      "spatial_cv_rmse": 74.22644915844366,
+      "spatial_cv_r2": 0.5450059186908055
+    },
+    {
+      "model_family": "Ridge",
+      "tier": "Engineered Spatial",
+      "test_rmse": 65.49265359721721,
+      "test_mae": 45.18254858501201,
+      "test_r2": 0.6749750259599618,
+      "uncensored_rmse": 58.679971224174984,
+      "uncensored_r2": 0.642305007222047,
+      "morans_i": 0.29932259815077406,
+      "random_cv_rmse": 64.17176946981132,
+      "random_cv_r2": 0.6904470918956831,
+      "spatial_cv_rmse": 84.55847275648424,
+      "spatial_cv_r2": 0.333198866909748
+    },
+    {
+      "model_family": "HistGBDT",
+      "tier": "No Location",
+      "test_rmse": 64.51535999737712,
+      "test_mae": 46.203008771985246,
+      "test_r2": 0.6846028187552238,
+      "uncensored_rmse": 60.33139495711638,
+      "uncensored_r2": 0.6218885661944065,
+      "morans_i": 0.2780604400358665,
+      "random_cv_rmse": 63.234202151735005,
+      "random_cv_r2": 0.6994898327924086,
+      "spatial_cv_rmse": 66.57366996432482,
+      "spatial_cv_r2": 0.6251825758571914
+    },
+    {
+      "model_family": "HistGBDT",
+      "tier": "Raw Lat/Lon",
+      "test_rmse": 46.10622478337838,
+      "test_mae": 30.288478624242817,
+      "test_r2": 0.8389166383884948,
+      "uncensored_rmse": 43.00065866869995,
+      "uncensored_r2": 0.8079194934848466,
+      "morans_i": 0.07458738175725904,
+      "random_cv_rmse": 45.10347113817211,
+      "random_cv_r2": 0.847033451876236,
+      "spatial_cv_rmse": 66.03156470917585,
+      "spatial_cv_r2": 0.6432762373699998
+    },
+    {
+      "model_family": "HistGBDT",
+      "tier": "Engineered Spatial",
+      "test_rmse": 45.534900608750235,
+      "test_mae": 29.415155073334592,
+      "test_r2": 0.8428840254479152,
+      "uncensored_rmse": 42.60396096362884,
+      "uncensored_r2": 0.8114471798479157,
+      "morans_i": 0.06748801804862851,
+      "random_cv_rmse": 43.21104201039974,
+      "random_cv_r2": 0.8596162549647252,
+      "spatial_cv_rmse": 71.58001653997194,
+      "spatial_cv_r2": 0.5551843389553534
+    }
+  ],
+  "lift_summary": {
+    "Ridge": {
+      "r2_gain_raw_loc_over_no_loc": 0.06717520939198074,
+      "r2_gain_eng_spatial_over_no_loc": 0.16442679142216798,
+      "r2_gain_eng_spatial_over_raw_loc": 0.09725158203018724,
+      "rmse_reduction_eng_over_no_loc_k": 14.876458591100857,
+      "rmse_reduction_eng_over_raw_k": 9.157843948189864
+    },
+    "HistGBDT": {
+      "r2_gain_raw_loc_over_no_loc": 0.15431381963327107,
+      "r2_gain_eng_spatial_over_no_loc": 0.1582812066926914,
+      "r2_gain_eng_spatial_over_raw_loc": 0.003967387059420346,
+      "rmse_reduction_eng_over_no_loc_k": 18.980459388626883,
+      "rmse_reduction_eng_over_raw_k": 0.5713241746281454
+    }
+  }
+}

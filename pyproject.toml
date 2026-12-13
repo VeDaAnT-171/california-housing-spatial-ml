@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "california-housing-spatial-ml"
+version = "0.1.0"
+description = "Applied ML & Spatial Econometrics on California Housing: Haversine/RBF geospatial engineering, Spatial Block CV leakage audit, right-censoring diagnostics, Moran's I, and Split Conformal + Quantile uncertainty."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.12",
+    "scikit-learn>=1.5",
+    "joblib>=1.4",
+    "pyarrow>=15.0",
+    "plotly>=5.20",
+    "streamlit>=1.35",
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.optional-dependencies]
+notebook = [
+    "nbformat>=5.10",
+    "nbconvert>=7.16",
+    "ipykernel>=6.29",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+filterwarnings = [
+    "error",
+    "ignore:.*CallSpec2.*:pytest.PytestRemovedIn10Warning",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "scripts", "app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP", "NPY", "RUF"]
+ignore = [
+    "E501",
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.ipynb" = ["E402", "I001"]
